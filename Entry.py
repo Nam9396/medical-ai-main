@@ -7,6 +7,7 @@ introduction_page = st.Page("1_introduction.py", title="Giới thiệu", icon=":
 qa_rag_page = st.Page("2_qa_rag.py", title="Q&A", icon=":material/forum:")
 filter_documents_page = st.Page("3_filter_documents.py", title="Bộ lọc nội dung", icon=":material/feature_search:")
 rewrite_overall_page = st.Page("4_rewrite_overall.py", title="Viết lại văn bản", icon=":material/edit_square:")
+article_summary_page = st.Page("5_article_summary.py", title="Tóm tắt nghiên cứu", icon=":material/summarize:")
 
 # rewrite_overall_page = st.Page("3_rewrite_overall.py", title="Viết lại văn bản", icon=":material/edit_square:")
 # rewrite_topic_page = st.Page("4_synthesize_topic.py", title="Tổng hợp theo chủ đề", icon=":material/tag:")
@@ -18,7 +19,8 @@ pg = st.navigation([
     introduction_page, 
     qa_rag_page, 
     filter_documents_page, 
-    rewrite_overall_page
+    rewrite_overall_page, 
+    article_summary_page
 ])
 
 sidebar()

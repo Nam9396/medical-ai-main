@@ -33,7 +33,6 @@ def sidebar():
         show_citation = st.radio(
             "Xem dẫn nguồn của câu trả lời", 
             options=["Ẩn nguồn tài liệu", "Hiển thị nguồn tài liệu"], 
-            help="Hiển thị các đoạn văn được dùng để tổng hợp câu trả lời."
         )
         st.session_state["show_citation"] = show_citation
 
@@ -42,14 +41,12 @@ def sidebar():
         show_evaluation = st.radio(
             "Xem phản biện câu trả lời",   
             options=["Ẩn phản biện", "Hiển thị phản biện"], 
-            help="Yêu cầu model phản biện câu trả lời."
         )
         st.session_state["show_evaluation"] = show_evaluation
 
         # Chọn hiển thị dẫn nguồn đoạn văn
         show_paragraph_source = st.radio(
             "Xem dẫn nguồn đoạn văn", 
-            options=["Ẩn nguồn đoạn văn", "Hiển thị nguồn đoạn văn"], 
-            help="Chọn hiển thị dẫn nguồn đoạn văn."
+            options=["Ẩn nguồn đoạn văn", "Hiển thị nguồn đoạn văn"]
         )
         st.session_state["show_paragraph_source"] = show_paragraph_source

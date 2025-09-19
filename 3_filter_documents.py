@@ -6,7 +6,7 @@ from core.embedding import create_index_with_cache
 from graphs._3_filter_documents_graph import filter_documents_graph
 from components.ui import display_general_error, display_general_warning, display_retry_loop_error
 
-st.title("Bộ lọc văn bản")
+st.title("Bộ lọc nội dung")
 
 if "input_files" not in st.session_state:
     st.session_state["input_files"] = None
@@ -18,7 +18,7 @@ def handle_uploaded_files_change():
         del st.session_state["input_files"]
 
 uploaded_files = st.file_uploader(
-    label="Tải lên một hoặc nhiều file pdf.", 
+    label="Tải lên một hoặc nhiều file pdf", 
     help="Chỉ xử lý file chứa nội dung có thể bôi đen và copy paste. Không chấp nhận file pdf chứa nội dung là hình ảnh scan.",
     type=["pdf"], 
     accept_multiple_files=True,

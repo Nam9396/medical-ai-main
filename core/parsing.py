@@ -7,6 +7,7 @@ import fitz
 from hashlib import md5
 import streamlit as st
 
+
 from langchain_core.documents.base import Document
 
 class File(ABC): 
@@ -55,12 +56,12 @@ def clean_doc(text: str, removed_words: List[str]) -> str:
 class PdfFile(File):
     @classmethod
     def from_file(cls, file: BytesIO, removed_words: List[str]) -> "PdfFile":
-        
-        with fitz.open(stream=file.read(), filetype="pdf") as pages: # rõ ràng code cũ không có cái này nhưng vẫn chạy được
+        data = file.read()
+        with fitz.open(stream=data, filetype="pdf") as pages: # rõ ràng code cũ không có cái này nhưng vẫn chạy được
             docs = []
             for i, page in enumerate(pages):
                 text_blocks = page.get_text("blocks")
-                texts = [ block[4] for block in text_blocks if len(block[4]) > 400 ] 
+                texts = [ block[4] for block in text_blocks if len(block[4]) > 100 ] 
                 # chỉ trích xuất các text block có độ dài > 400, tránh thu thập các block có độ dài quá ngắn và không có ý nghĩa 
                 # thứ tự xuất hiện của các block trong list không giống với thứ tự xuất hiện của các block trong văn bản thật
                 # vị thứ 4 mới chứa content của text block
@@ -74,7 +75,7 @@ class PdfFile(File):
         file.seek(0) # trỏ về lại phần đầu của file, vì con trỏ đã về cuối trong quá trình đọc file, mục đích vì sao thì mình không hiểu, bước đóng file nằm ở đâu
         return cls(
             name=file.name, 
-            id=md5(file.read()).hexdigest(),
+            id=md5(data).hexdigest(),
             docs=docs # ở đây docs chưa từng text box ở mỗi trang thuộc một file, các text box này phải có nội dung tối thiểu là 400 characters
         )
     
@@ -91,4 +92,15 @@ def read_files(files: List[BytesIO], removed_words: List[str]) -> List[File]:
             read_files.append(pdf_file)
         else: 
             return NotImplementedError(f"This {file.name.split('.')[-1]} is not supported")
+    return read_files
+
+@st.cache_data(show_spinner=True)  
+def read_file(file: BytesIO, removed_words: List[str]) -> List[File]:
+    read_files = []
+    # read_files chứa các instance về mỗi văn bản, mỗi instance chứa docs là một list các text block từ các page (thông tin định vị nằm trong metadata)
+    if file.name.lower().endswith(".pdf"):
+        pdf_file = PdfFile.from_file(file, removed_words)
+        read_files.append(pdf_file)
+    else: 
+        return NotImplementedError(f"This {file.name.split('.')[-1]} is not supported")
     return read_files

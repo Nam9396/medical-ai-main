@@ -20,7 +20,7 @@ def handle_uploaded_files_change():
         del st.session_state["input_files"]
 
 uploaded_files = st.file_uploader(
-    label="Tải lên một hoặc nhiều file pdf.", 
+    label="Tải lên một hoặc nhiều file pdf", 
     help="Chỉ xử lý file chứa nội dung có thể bôi đen và copy paste. Không chấp nhận file pdf chứa nội dung là hình ảnh scan.",
     type=["pdf"], 
     accept_multiple_files=True,

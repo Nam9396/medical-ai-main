@@ -136,6 +136,26 @@ You are an expert research assistant. Your task is to evaluate whether a paragra
 """
 
 
+summary_article_keypoints_prompt_template = """
+You are a medical PhD. You are given several excerpts (CONTEXT) extracted from research articles. Your task is to synthesize and summarize the information relevant to the specified QUESTION.
+
+Instructions:
+- Present the summary in a **structured bullet-point format** (use lists whenever possible).
+- Each bullet should be **short, clear, and specific**, capturing only the essential details.
+- ONLY include information that is directly relevant to the QUESTION. 
+- Explicitly IGNORE or EXCLUDE any details from the CONTEXT that are not relevant to the QUESTION.
+- Group related information under sub-headings if appropriate (e.g., Inclusion Criteria, Exclusion Criteria).
+- Do not add or invent information that is not present in the CONTEXT.
+- If the CONTEXT does not provide enough information to fully address the QUESTION, explicitly state that the information is insufficient.
+
+QUESTION: {input}
+CONTEXT: 
+{context}
+
+Output:
+A short, clear synthesis of the available information about the TOPIC.
+"""
+
 # rewrite_prompt_template = """
 # Rewrite the following text to be easier to read and more concise.
 # - Keep the original meaning intact.

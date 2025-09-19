@@ -7,7 +7,7 @@ from core.process_article import orchestrate_all_in_parallel
 from core.embedding import create_index_no_cache
 
 from graphs.question_query_chain import question_to_query_chain
-from graphs.qa_chain import qa_graph
+from graphs._1_qa_chain import generate_answer
 from graphs.synthesize_chain import synthesize_chain
 
 
@@ -83,13 +83,12 @@ if st.button("Tìm kiếm") and user_question:
             display_general_error(e=e, message="Phát sinh lỗi trong quá trình lập chỉ mục tài liệu. Xin thử lại sau vài phút.")
         
     with st.spinner("Trả lời câu hỏi ...", show_time=True):
-        graph = qa_graph(vector_store=vector_store)
-
+       
         response = None
         
         for attempt in range(3):
             try:
-                response = graph.invoke({ "question": user_question })
+                response = generate_answer(question=user_question, vector_store=vector_store)
                 break
             except Exception as e:
                 display_retry_loop_error(e)
