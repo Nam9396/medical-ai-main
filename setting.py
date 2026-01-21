@@ -246,15 +246,23 @@ User Question:
 PubMed Query:
 """
 
+# @st.cache_resource(show_spinner=True)
+# def get_rag_model():
+#     return ChatOpenAI(
+#         model=st.session_state.get("LLM_MODEL", "gpt-4.1-mini"),
+#         api_key=OPENAI_API_KEY,
+#         temperature=0.2,
+#         top_p=0.9,
+#         presence_penalty=0.1,
+#         frequency_penalty=0.2
+#     )
+
 @st.cache_resource(show_spinner=True)
 def get_rag_model():
     return ChatOpenAI(
-        model=st.session_state.get("LLM_MODEL", "gpt-4.1-mini"),
+        model=st.session_state.get("LLM_MODEL", "gpt-5-mini"),
         api_key=OPENAI_API_KEY,
-        temperature=0.2,
-        top_p=0.9,
-        presence_penalty=0.1,
-        frequency_penalty=0.2
+        temperature=0.2
     )
 
 @st.cache_resource(show_spinner=True)
